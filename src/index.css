@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nm-bg: #e0e5ec;
+  --nm-light: #ffffff;
+  --nm-dark: #a3b1c6;
+  --nm-text: #2d3748;
+  --nm-muted: #718096;
+  --nm-accent: #6366f1;
+}
+
+body {
+  background: var(--nm-bg);
+  color: var(--nm-text);
+}
+
+/* ── Raised surfaces ─────────────────────────── */
+.nm-card {
+  background: var(--nm-bg);
+  box-shadow: 8px 8px 16px var(--nm-dark), -8px -8px 16px var(--nm-light);
+}
+.nm-card-sm {
+  background: var(--nm-bg);
+  box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+}
+.nm-card-lg {
+  background: var(--nm-bg);
+  box-shadow: 12px 12px 24px var(--nm-dark), -12px -12px 24px var(--nm-light);
+}
+
+/* ── Inset (inputs, active nav) ──────────────── */
+.nm-inset {
+  background: var(--nm-bg);
+  box-shadow: inset 5px 5px 10px var(--nm-dark), inset -5px -5px 10px var(--nm-light);
+}
+.nm-inset-sm {
+  background: var(--nm-bg);
+  box-shadow: inset 3px 3px 6px var(--nm-dark), inset -3px -3px 6px var(--nm-light);
+}
+
+/* ── Plain button (hover raises, click presses) ─ */
+.nm-btn {
+  background: var(--nm-bg);
+  box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+  color: var(--nm-text);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+.nm-btn:hover:not(:disabled) {
+  box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
+}
+.nm-btn:active:not(:disabled) {
+  box-shadow: inset 3px 3px 6px var(--nm-dark), inset -3px -3px 6px var(--nm-light);
+}
+.nm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Inputs & textareas ──────────────────────── */
+.nm-input {
+  background: var(--nm-bg);
+  box-shadow: inset 3px 3px 6px var(--nm-dark), inset -3px -3px 6px var(--nm-light);
+  border: none;
+  color: var(--nm-text);
+  transition: box-shadow 0.15s ease;
+}
+.nm-input::placeholder {
+  color: var(--nm-muted);
+}
+.nm-input:focus {
+  outline: none;
+  box-shadow: inset 4px 4px 8px var(--nm-dark), inset -4px -4px 8px var(--nm-light),
+              0 0 0 2px rgba(99, 102, 241, 0.25);
+}
+
+/* ── Colored action buttons ─────────────────── */
+.nm-btn-accent {
+  background: linear-gradient(145deg, #7c7ff3, #5356cc);
+  box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+  color: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+.nm-btn-accent:hover:not(:disabled) {
+  box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
+  filter: brightness(1.07);
+}
+.nm-btn-accent:active:not(:disabled) {
+  box-shadow: inset 3px 3px 6px rgba(0,0,0,0.25), inset -3px -3px 6px rgba(255,255,255,0.1);
+}
+.nm-btn-accent:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nm-btn-green {
+  background: linear-gradient(145deg, #34d399, #059669);
+  box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+  color: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+.nm-btn-green:hover:not(:disabled) {
+  box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
+  filter: brightness(1.07);
+}
+.nm-btn-green:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nm-btn-purple {
+  background: linear-gradient(145deg, #a78bfa, #7c3aed);
+  box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+  color: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+.nm-btn-purple:hover:not(:disabled) {
+  box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light);
+}
+.nm-btn-purple:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Rating buttons ──────────────────────────── */
+.nm-rating {
+  box-shadow: 4px 4px 8px var(--nm-dark), -4px -4px 8px var(--nm-light);
+  color: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+.nm-rating:hover { filter: brightness(1.08); box-shadow: 6px 6px 12px var(--nm-dark), -6px -6px 12px var(--nm-light); }
+.nm-rating:active { box-shadow: inset 3px 3px 6px rgba(0,0,0,0.25), inset -3px -3px 6px rgba(255,255,255,0.1); }
+
+.nm-rating-again  { background: linear-gradient(145deg, #f87171, #dc2626); }
+.nm-rating-hard   { background: linear-gradient(145deg, #fbbf24, #d97706); }
+.nm-rating-good   { background: linear-gradient(145deg, #34d399, #059669); }
+.nm-rating-easy   { background: linear-gradient(145deg, #60a5fa, #2563eb); }
+
+/* ── Card flip ───────────────────────────────── */
+.perspective { perspective: 1000px; }
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-back { transform: rotateY(180deg); }
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--nm-dark); border-radius: 3px; }
